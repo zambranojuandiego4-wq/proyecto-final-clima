@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Clima</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Dashboard de Clima</h1>
+    <form id="search-form" class="search" novalidate>
+      <input id="city-input" type="text" placeholder="Busca una ciudad" aria-label="Nombre de la ciudad" autocomplete="off">
+      <button id="search-btn" type="submit" class="btn">Buscar</button>
+      <button type="button" class="btn btn-outline" data-unit="celsius">°C</button>
+      <button type="button" class="btn btn-outline" data-unit="fahrenheit">°F</button>
+    </form>
+    <div id="message" class="message" role="alert" hidden></div>
+    <div class="layout">
+      <div class="column">
+        <section id="results" class="card" hidden></section>
+        <section id="weather" class="card" hidden></section>
+        <section id="extra" class="card">
+          <h2>Requisito adicional</h2>
+          <p class="muted">Pendiente de implementar.</p>
+        </section>
+      </div>
+      <aside class="card">
+        <h2>Historial</h2>
+        <ul id="history" class="history"></ul>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
