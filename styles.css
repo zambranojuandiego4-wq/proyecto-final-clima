@@ -37,3 +37,7 @@ h2 { margin: 0 0 12px; font-size: 1.1rem; }
 
 @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .search input { flex-basis: 100%; } .temp { font-size: 2.4rem; } }
+
+.top-city { margin: 0 0 12px; padding: 10px 12px; background: #eff6ff; border-radius: 8px; }
+.stats-list { list-style: none; margin: 0; padding: 0; }
+.stats-list li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }

@@ -74,6 +74,26 @@ export function hideResults() {
   $("results").hidden = true;
 }
 
+const plural = (n) => `${n} ${n === 1 ? "consulta" : "consultas"}`;
+const label = (c) => [c.name, c.country].filter(Boolean).join(", ");
+
+export function renderStats(ranking) {
+  const box = $("stats");
+  if (ranking.length === 0) {
+    box.replaceChildren(el("p", "muted", "Aún no hay consultas."));
+    return;
+  }
+  const top = el("p", "top-city");
+  top.append(el("strong", "", "Más consultada: "), `${label(ranking[0])} (${plural(ranking[0].count)})`);
+  const list = el("ul", "stats-list");
+  ranking.forEach((item) => {
+    const row = el("li");
+    row.append(el("span", "", label(item)), el("span", "muted", plural(item.count)));
+    list.append(row);
+  });
+  box.replaceChildren(top, list);
+}
+
 export function renderHistory(items, { onSelect, onRemove }) {
   const list = $("history");
   if (items.length === 0) {
