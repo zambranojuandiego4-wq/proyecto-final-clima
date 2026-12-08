@@ -6,7 +6,7 @@ export const CONFIG = {
   MAX_HISTORY: 5,
   DEFAULT_UNIT: "celsius",
   UNITS: { celsius: "°C", fahrenheit: "°F" },
-  STORAGE_KEYS: { HISTORY: "clima.historial", UNIT: "clima.unidad" },
+  STORAGE_KEYS: { HISTORY: "clima.historial", UNIT: "clima.unidad", COUNTS: "clima.contador" },
   UNKNOWN_WEATHER: "Estado del clima desconocido",
   WEATHER_CODES: {
     0: "Cielo despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado",
