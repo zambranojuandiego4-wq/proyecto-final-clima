@@ -4,6 +4,7 @@ import { getCurrentWeather } from "./services/weatherService.js";
 import { getHistory, addToHistory, removeFromHistory, getUnit, setUnit } from "./services/storageService.js";
 import { isValidQuery } from "./utils/text.js";
 import * as ui from "./ui/render.js";
+import { incrementCount, getRanking } from "./services/countService.js";
 
 let unit = getUnit();
 let currentCity = null;
@@ -19,16 +20,16 @@ async function withLoading(task) {
     console.error(error);
     ui.showMessage("No fue posible obtener el clima. Intenta de nuevo.");
   } finally {
-    ui.setLoading(false);
+    ui.setLoading(false);}
   }
-}
-
-async function showCity(city) {
+async function showCity(city, countQuery = true) {
   const weather = await getCurrentWeather(city, unit);
   currentCity = city;
   ui.hideResults();
   ui.renderWeather(city, weather);
-  refreshHistory(addToHistory(city)); // solo se guarda si el clima se obtuvo bien
+  refreshHistory(addToHistory(city));
+  if (countQuery) incrementCount(city);
+  ui.renderStats(getRanking());
 }
 
 function refreshHistory(items) {
@@ -60,7 +61,7 @@ async function handleUnitChange(newUnit) {
   unit = newUnit;
   setUnit(unit);
   ui.renderUnit(unit);
-  if (currentCity) await withLoading(() => showCity(currentCity));
+  if (currentCity) await withLoading(() => showCity(currentCity, false));
 }
 
 form.addEventListener("submit", handleSearch);
@@ -70,3 +71,4 @@ document.querySelectorAll("[data-unit]").forEach((btn) => {
 
 ui.renderUnit(unit);
 refreshHistory(getHistory());
+ui.renderStats(getRanking());
